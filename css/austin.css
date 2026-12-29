@@ -22,7 +22,10 @@
   --t-body: 1.0625rem; --t-small: .9375rem; --t-label: .875rem;
   --gut: 18px; --col: 640px; --dock: 66px;
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
-  --paper: url(../assets/paper.webp);
+  --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
+  /* iPhone Duo keeps its clock in a rail down the right side. Other phones have equal insets, so this is 0. */
+  --rail: max(0px, var(--safe-r) - var(--safe-l));
+  --paper: url(../assets/paper.webp); --paper-flat: #F7EBD9; /* the paper's average colour */
   /* sign shapes */
   --concave: polygon(0 0, 12% min(4%, 12px), 25% min(6.5%, 19px), 38% min(8%, 23px), 50% min(8.5%, 25px), 62% min(8%, 23px), 75% min(6.5%, 19px), 88% min(4%, 12px), 100% 0, 98.8% 17%, 98% 34%, 97.7% 50%, 98% 66%, 98.8% 83%, 100% 100%, 88% calc(100% - min(4%, 12px)), 75% calc(100% - min(6.5%, 19px)), 62% calc(100% - min(8%, 23px)), 50% calc(100% - min(8.5%, 25px)), 38% calc(100% - min(8%, 23px)), 25% calc(100% - min(6.5%, 19px)), 12% calc(100% - min(4%, 12px)), 0 100%, 1.2% 83%, 2% 66%, 2.3% 50%, 2% 34%, 1.2% 17%);
   /* patterns */
@@ -38,9 +41,14 @@
 .d-sat { --d: var(--cream); --on: var(--navy); }
 
 /* 3 ----------------------------------------------------------------- base */
-html { -webkit-text-size-adjust: 100%; background: var(--cream); }
-body { margin: 0; background: var(--cream); }
-#aus-agenda { color: var(--ink); background: var(--paper) 0 0 / 300px var(--cream); font: 500 var(--t-body)/1.45 var(--sans); font-stretch: 92%; min-height: 100vh; padding: var(--safe-t) env(safe-area-inset-right, 0) calc(var(--safe-b) + var(--dock) + 28px) env(safe-area-inset-left, 0); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper-flat); }
+body { margin: 0; }
+/* the paper is its own layer and runs past every edge, so it also sits behind the
+   status bar and shows when the page is pulled past its ends */
+body::before { content: ""; position: fixed; z-index: -1; inset: -240px 0; background: var(--paper) 0 0 / 300px var(--cream); will-change: transform; pointer-events: none; }
+#aus-agenda { color: var(--ink); font: 500 var(--t-body)/1.45 var(--sans); font-stretch: 92%; min-height: 100vh; padding: var(--safe-t) var(--safe-r) calc(var(--safe-b) + var(--dock) + 28px) var(--safe-l); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+#aus-agenda { box-sizing: border-box; }
+#aus-agenda:has(> .ax-dock.is-tucked) { padding-bottom: var(--safe-b); }
 #aus-agenda *, #aus-agenda *::before, #aus-agenda *::after { box-sizing: border-box; }
 :where(#aus-agenda) :where(h1,h2,h3,h4,p,ol,ul,dl,dd,i) { margin: 0; padding: 0; font-style: normal; font-weight: inherit; }
 :where(#aus-agenda) :where(ol,ul) { list-style: none; }
@@ -66,7 +74,7 @@ body { margin: 0; background: var(--cream); }
 /* 4 ----------------------------------------------------------------- hero */
 .ax-hero { max-width: 1100px; margin: 0 auto; padding-top: 34px; overflow: clip; }
 .ax-hero__stage { position: relative; container-type: inline-size; }
-.ax-hero__art { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 667; }
+.ax-hero__art { display: block; width: calc(100% + var(--rail)); max-width: none; height: auto; aspect-ratio: 2000 / 667; }
 /* phones: AUSTIN spans the page; TEXAS and the dates sit left of Big Tex, above the plane */
 .ax-mark { position: relative; z-index: 1; margin-inline: var(--gut); container-type: inline-size; height: calc((100cqw - 2 * var(--gut)) * .335); }
 .ax-mark__texas { position: absolute; left: -1%; top: 53%; width: 47cqw; padding: 3.2cqw 0 3cqw; text-align: center; color: var(--cream); background: var(--red); clip-path: var(--concave); transform: rotate(-4deg); font: 400 11.6cqw/1 var(--brush); text-transform: uppercase; letter-spacing: .02em; }
@@ -77,6 +85,9 @@ body { margin: 0; background: var(--cream); }
 /* A pasted-up collage. Positions and sizes are in cqw, so it scales as one
    piece: --x --y --w --h place a sign, --r tilts it. */
 .ax-hero { position: relative; z-index: 2; pointer-events: none; }
+/* the plane and the collage run on under the Duo's clock rail; AUSTIN stays clear of it */
+.ax-hero, .ax-hero__stage { overflow: visible; }
+.ax-bill { width: calc(100% + var(--rail)); }
 .ax-bill { position: relative; z-index: 1; padding-bottom: 24px; max-width: 1100px; margin: -1.5cqw auto 0; container-type: inline-size; }
 .ax-bill__stage { position: relative; height: 182cqw; }
 .ax-bill li, .ax-cut, .ax-bill__star { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h, auto); transform: rotate(var(--r, 0deg)); }
@@ -124,7 +135,7 @@ body { margin: 0; background: var(--cream); }
 @keyframes ax-paste { from { transform: rotate(calc(var(--r, 0deg) + 9deg)) scale(1.16); } }
 
 /* 6 ----------------------------------------------------------------- dock */
-.ax-dock { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 0 env(safe-area-inset-right, 0) var(--safe-b) env(safe-area-inset-left, 0); background: var(--cream-2); }
+.ax-dock { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 0 var(--safe-r) var(--safe-b) var(--safe-l); background: var(--cream-2); }
 .ax-dock { transition: transform .25s ease-out, visibility 0s; }
 .ax-dock.is-tucked { transform: translateY(130%); visibility: hidden; transition: transform .25s ease-in, visibility 0s .25s; }
 .ax-dock > div { display: flex; justify-content: center; max-width: 560px; height: var(--dock); margin: 0 auto; padding-inline: 3px; }
@@ -329,7 +340,7 @@ body { margin: 0; background: var(--cream); }
    first row of day signs shows without scrolling. */
 @media (min-width: 441px) and (max-width: 540px) {
   :root { --gut: 22px; --dock: 62px; }
-  .ax-hero { padding-top: 28px; }
+  .ax-hero { padding-top: 28px; } .ax-hero__art { margin-top: 8px; }
  
  
   .ax-dock__sign { width: 50px; } .ax-dock .ax-burst { left: -9px; }
@@ -343,6 +354,7 @@ body { margin: 0; background: var(--cream); }
 }
 /* open Duo and tablets up: the whole lockup sits in the clear space left of Big Tex */
 @media (min-width: 560px) {
+  .ax-hero { width: calc(100% + var(--rail)); } .ax-hero__art { width: 100%; }
   .ax-bill { margin-top: -20px; }
   .ax-bill__stage { height: 70cqw; }
   .ax-bill__sign { gap: .6cqw; } .ax-bill .d-wed b { max-width: none; } .ax-bill__sign b { font-size: 3.7cqw; } .ax-bill__day { font-size: max(14px, 2cqw); } .ax-bill__key { font-size: max(13px, 1.55cqw); } .ax-bill__go { width: 3.4cqw; height: 1.6cqw; }
@@ -353,6 +365,20 @@ body { margin: 0; background: var(--cream); }
   .ax-mark { position: absolute; left: 4.5%; top: 0; width: 44%; height: auto; margin: 0; }
   .ax-mark__texas { left: 0; top: 15cqw; width: 45cqw; font-size: 11cqw; }
   .ax-mark__date { left: 49cqw; top: 21.5cqw; width: auto; font-size: 7cqw; }
+}
+/* open Duo upright (669 × 869 under the status bar) and upright tablets: AUSTIN spans
+   the page and the collage is enlarged, so the poster fills the screen */
+@media (min-width: 600px) and (max-width: 1023px) and (max-aspect-ratio: 4/5) {
+  .ax-hero { padding-top: 30px; }
+  .ax-mark { position: relative; left: auto; width: auto; margin-inline: var(--gut); height: calc((100cqw - 2 * var(--gut)) * .245); }
+  .ax-mark__texas { left: -1%; top: 17.5cqw; width: 40cqw; padding: 2.7cqw 0 2.5cqw; font-size: 10cqw; }
+  .ax-mark__date { left: 0; top: 35.5cqw; width: 39cqw; font-size: 5.6cqw; }
+  .ax-bill { margin-top: -26px; padding-bottom: 0; } .ax-bill__stage { height: 73cqw; }
+  .ax-bill__sign b { font-size: 4.1cqw; } .ax-bill__day { font-size: 2.3cqw; } .ax-bill__key { font-size: max(13px, 1.95cqw); } .ax-bill__go { width: 4cqw; height: 1.9cqw; }
+  .ax-bill .d-mon { --x: 1cqw; --y: 0cqw; --w: 36cqw; --h: 24.5cqw; } .ax-bill .d-tue { --x: 33.5cqw; --y: 3cqw; --w: 35cqw; --h: 22cqw; } .ax-bill .d-wed { --x: 65.5cqw; --y: 15.5cqw; --w: 34cqw; --h: 21.5cqw; } .ax-bill .d-wed b { font-size: 3.7cqw; }
+  .ax-bill .d-thu { --x: -3cqw; --y: 18cqw; --w: 45cqw; --h: 45cqw; } .ax-bill .d-fri { --x: 35cqw; --y: 38.5cqw; --w: 35cqw; --h: 25cqw; } .ax-bill .d-sat { --x: 66cqw; --y: 49cqw; --w: 32.5cqw; --h: 21.5cqw; }
+  .ax-cut--silos { --x: 67.5cqw; --y: -1cqw; --w: 30cqw; } .ax-cut--bucees { --x: 54cqw; --y: 21cqw; --w: 14.5cqw; } .ax-cut--alamo { --x: 35cqw; --y: 25.5cqw; --w: 34cqw; } .ax-cut--flag { --x: 70.5cqw; --y: 33.5cqw; --w: 26cqw; }
+  .ax-bill__star.s1 { --x: 96cqw; --y: 42cqw; } .ax-bill__star.s3 { --x: 31cqw; --y: 61cqw; --w: 4.5cqw; } .ax-bill__star.s4 { --x: 7cqw; --y: 64cqw; --w: 3.5cqw; }
 }
 /* open Duo sideways and desktops: the day's overview stays put on the left half,
    the program runs on the right. The gap is centred, so it lands on the fold. */
@@ -388,6 +414,7 @@ body { margin: 0; background: var(--cream); }
 
 /* 14 --------------------------------------------------------------- print */
 @media print {
+  body::before { display: none; } html { background: none; }
   .ax-day__cols { display: block; max-width: none; } .ax-day__side { position: static; }
   @page { margin: 14mm; }
   #aus-agenda { background: none; padding: 0; --t-body: 9.5pt; --t-small: 8.5pt; --t-label: 8pt; --gut: 0px; }
