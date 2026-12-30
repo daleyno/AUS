@@ -106,7 +106,7 @@ body::before { content: ""; position: fixed; z-index: -1; inset: -240px 0; backg
 .ax-cut { display: block; pointer-events: none; }
 .ax-cut--silos { --x: 3cqw; --y: 33.5cqw; --w: 45cqw; --r: -3deg; z-index: 4; }
 .ax-cut--bucees { --x: 9cqw; --y: 85cqw; --w: 34cqw; --r: -5deg; z-index: 7;  }
-.ax-cut--alamo { --x: 41cqw; --y: 93cqw; --w: 57cqw; --r: 2deg; z-index: 5; }
+.ax-cut--cow { --x: 37.5cqw; --y: 96cqw; --w: 73cqw; --r: -2deg; z-index: 7; clip-path: inset(0 0 52% 0); }
 .ax-cut--flag { --x: 3cqw; --y: 115cqw; --w: 42cqw; --r: -3deg; z-index: 7;  }
 .ax-bill__star { --h: var(--w); color: var(--navy); }
 .ax-bill__star.s1 { --x: 91cqw; --y: 2cqw; --w: 6cqw; --r: 12deg; color: var(--red); }
@@ -123,7 +123,7 @@ body::before { content: ""; position: fixed; z-index: -1; inset: -240px 0; backg
 .ax-bill .d-thu, .ax-bill .d-thu a, .ax-bill .d-thu .ax-burst { pointer-events: none; }
 .ax-bill .d-thu a > :not(svg), .ax-bill .d-thu .ax-burst * { pointer-events: auto; }
 .ax-bill .d-thu .ax-burst { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; color: var(--red); }
-.ax-bill :is(.d-wed, .d-thu) b { max-width: 5em; } .ax-bill .d-thu .ax-bill__key { max-width: 8em; }
+.ax-bill .d-thu b { max-width: 5em; } .ax-bill .d-wed b { max-width: 6em; } .ax-bill .d-thu .ax-bill__key { max-width: 8em; }
 .ax-bill .d-fri a::before { clip-path: var(--concave); }
 .ax-bill .d-sat a::before { background: var(--cream); border: 3px solid var(--navy); }
 .ax-bill :is(.d-mon, .d-thu, .d-sat) b { font-family: var(--brush); line-height: .98; transform: skewX(-6deg); }
@@ -360,7 +360,7 @@ body::before { content: ""; position: fixed; z-index: -1; inset: -240px 0; backg
   .ax-bill__sign { gap: .6cqw; } .ax-bill .d-wed b { max-width: none; } .ax-bill__sign b { font-size: 3.7cqw; } .ax-bill__day { font-size: max(14px, 2cqw); } .ax-bill__key { font-size: max(13px, 1.55cqw); } .ax-bill__go { width: 3.4cqw; height: 1.6cqw; }
   .ax-bill .d-mon { --x: 3cqw; --y: 0cqw; --w: 32cqw; --h: 22cqw;  } .ax-bill .d-tue { --x: 33.5cqw; --y: 3cqw; --w: 33cqw; --h: 20cqw;  } .ax-bill .d-wed { --x: 67cqw; --y: 15.5cqw; --w: 32cqw; --h: 21cqw;  }
   .ax-bill .d-thu { --x: 0cqw; --y: 16cqw; --w: 40cqw; --h: 40cqw;  } .ax-bill .d-fri { --x: 35cqw; --y: 37cqw; --w: 33cqw; --h: 22cqw;  } .ax-bill .d-sat { --x: 67cqw; --y: 48.5cqw; --w: 30cqw; --h: 20cqw;  }
-  .ax-cut--silos { --x: 69cqw; --y: -1cqw; --w: 28cqw; --r: 2deg; } .ax-cut--bucees { --x: 54cqw; --y: 20cqw; --w: 13.5cqw; --r: 5deg; z-index: 6; } .ax-cut--alamo { --x: 35cqw; --y: 25.5cqw; --w: 32cqw; --r: -1deg; } .ax-cut--flag { --x: 72cqw; --y: 33cqw; --w: 23cqw; z-index: 4; }
+  .ax-cut--silos { --x: 69cqw; --y: -1cqw; --w: 28cqw; --r: 2deg; } .ax-cut--bucees { --x: 51.5cqw; --y: 20.5cqw; --w: 13.5cqw; --r: 5deg; z-index: 6; } .ax-bill .d-thu { z-index: 4; } .ax-cut--cow { --x: 33cqw; --y: 29.8cqw; --w: 30.6cqw; --r: -3deg; z-index: 5; clip-path: polygon(0 0, 100% 0, 100% 54%, 0 60%); } .ax-cut--flag { --x: 72cqw; --y: 33cqw; --w: 23cqw; z-index: 4; }
   .ax-bill__star.s1 { --x: 96cqw; --y: 39cqw; --w: 3cqw;  } .ax-bill__star.s2 { --x: 0cqw; --y: 19cqw; --w: 3.5cqw;  } .ax-bill__star.s3 { --x: 29cqw; --y: 55cqw; --w: 3.5cqw;  } .ax-bill__star.s4 { --x: 68.5cqw; --y: 43cqw; --w: 2.6cqw;  }
   .ax-mark { position: absolute; left: 4.5%; top: 0; width: 44%; height: auto; margin: 0; }
   .ax-mark__texas { left: 0; top: 15cqw; width: 45cqw; font-size: 11cqw; }
@@ -377,7 +377,7 @@ body::before { content: ""; position: fixed; z-index: -1; inset: -240px 0; backg
   .ax-bill__sign b { font-size: 4.1cqw; } .ax-bill__day { font-size: 2.3cqw; } .ax-bill__key { font-size: max(13px, 1.95cqw); } .ax-bill__go { width: 4cqw; height: 1.9cqw; }
   .ax-bill .d-mon { --x: 1cqw; --y: 0cqw; --w: 36cqw; --h: 24.5cqw; } .ax-bill .d-tue { --x: 33.5cqw; --y: 3cqw; --w: 35cqw; --h: 22cqw; } .ax-bill .d-wed { --x: 65.5cqw; --y: 15.5cqw; --w: 34cqw; --h: 21.5cqw; } .ax-bill .d-wed b { font-size: 3.7cqw; }
   .ax-bill .d-thu { --x: -3cqw; --y: 18cqw; --w: 45cqw; --h: 45cqw; } .ax-bill .d-fri { --x: 35cqw; --y: 38.5cqw; --w: 35cqw; --h: 25cqw; } .ax-bill .d-sat { --x: 66cqw; --y: 49cqw; --w: 32.5cqw; --h: 21.5cqw; }
-  .ax-cut--silos { --x: 67.5cqw; --y: -1cqw; --w: 30cqw; } .ax-cut--bucees { --x: 54cqw; --y: 21cqw; --w: 14.5cqw; } .ax-cut--alamo { --x: 35cqw; --y: 25.5cqw; --w: 34cqw; } .ax-cut--flag { --x: 70.5cqw; --y: 33.5cqw; --w: 26cqw; }
+  .ax-cut--silos { --x: 67.5cqw; --y: -1cqw; --w: 30cqw; } .ax-cut--bucees { --x: 52.8cqw; --y: 22.5cqw; --w: 14cqw; } .ax-cut--cow { --x: 34cqw; --y: 31cqw; --w: 30.6cqw; } .ax-cut--flag { --x: 70.5cqw; --y: 33.5cqw; --w: 26cqw; }
   .ax-bill__star.s1 { --x: 96cqw; --y: 42cqw; } .ax-bill__star.s3 { --x: 31cqw; --y: 61cqw; --w: 4.5cqw; } .ax-bill__star.s4 { --x: 7cqw; --y: 64cqw; --w: 3.5cqw; }
 }
 /* open Duo sideways and desktops: the day's overview stays put on the left half,

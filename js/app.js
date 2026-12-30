@@ -120,7 +120,7 @@
   /* The show bill: six overlapping signs, each opens its day */
   const bill = () => `<section class="ax-bill" aria-label="The six days"><div class="ax-bill__stage">
     <ol>${A.days.map(d => `<li class="d-${d.id}"><a href="#${d.id}" class="ax-bill__sign">${d.id === "thu" ? O.burst() : ""}<span class="ax-bill__day">${d.wk} ${d.dd}</span><b>${esc(d.title)}</b><span class="ax-bill__key">${esc(d.key).replace(/ (AM|PM)/, "&nbsp;$1")}</span>${O.arrow("ax-bill__go")}</a></li>`).join("")}</ol>
-    ${cut("silos", 1032, 789)}${cut("bucees", 652, 1076)}${cut("flag", 932, 1192)}${cut("alamo", 1132, 622)}${[1, 2, 3, 4].map(n => O.star("ax-bill__star s" + n)).join("")}</div></section>`;
+    ${cut("silos", 1032, 789)}${cut("bucees", 652, 1076)}${cut("flag", 932, 1192)}${cut("cow", 1132, 715)}${[1, 2, 3, 4].map(n => O.star("ax-bill__star s" + n)).join("")}</div></section>`;
 
   /* The dock: a star for home and one road sign per day, within thumb reach */
   const nav = () => `<nav class="ax-dock" aria-label="Days"><div><a href="#home" class="ax-dock__a" data-day="home" aria-label="Home"><span class="ax-dock__sign">${O.star()}</span></a>${A.days.map(d => `<a href="#${d.id}" class="ax-dock__a d-${d.id}" data-day="${d.id}" aria-label="${d.day} ${d.dd}"><span class="ax-dock__sign">${d.id === "thu" ? O.burst() : ""}<b>${d.wk}</b><i>${d.dd}</i></span></a>`).join("")}</div></nav>`;
@@ -136,7 +136,7 @@
     let part = null;
     return d.entries.map(e => {
       const t = e.route ? e.route.t : e.choice ? null : e.t;
-      const p = !t ? part : e.route && !/M/.test(t.split("–")[0]) ? partOf(t.replace(/–\S+/, "")) : partOf(t);
+      const p = !t ? e.part || part : e.route && !/M/.test(t.split("–")[0]) ? partOf(t.replace(/–\S+/, "")) : partOf(t);
       const head = p && p !== part ? `<li class="ax-part"><h3>${p}</h3></li>` : "";
       if (p) part = p;
       return head + (e.route ? route(e.route) : e.choice ? choice(e.choice) : entry(e));

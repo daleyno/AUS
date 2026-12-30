@@ -15,9 +15,10 @@
      walk   miles that count towards the day; est:true when not map-measured
    ROUTE    {route:{...}} a walking route sign, placed above the entries it covers
    CHOICE   {choice:"id"}  a plan selector followed by the entries it controls
+            part: "Afternoon" starts that part of the day at the selector
 
    Distances marked "measured" were routed on OpenStreetMap footpaths on
-   28 Dec 2026. Everything else is an estimate and is labelled that way.
+   28 and 30 Dec 2026. Everything else is an estimate and is labelled that way.
    ========================================================================== */
 window.AUS = window.AUS || {};
 
@@ -103,38 +104,38 @@ AUS.days = [
 
 /* --------------------------------------------------------------- WEDNESDAY */
 { id: "wed", num: 3, wk: "Wed", day: "Wednesday", dd: "30", date: "December 30, 2026",
-  title: "Waco & the Silos", place: "Austin → Waco → Temple → Austin",
-  glance: "Magnolia, Hotel 1928, Buc-ee’s and cocktails on Rainey Street.", key: "Leave Austin 10:00 AM",
-  intro: "A day at Magnolia with Sky, then cocktails on Rainey Street back in Austin.",
-  around: "Rental car · two hours each way with stops", fixed: "Silos shops close at 6 PM · Bar Fino kitchen at 10 PM",
+  title: "Waco & the Broken Spoke", place: "Austin → Waco → Temple → Austin",
+  glance: "Magnolia with Sky, then live country at the Broken Spoke.", key: "Magnolia by day, music at 9 PM",
+  intro: "A day at Magnolia with Sky, a slow evening back at the Carpenter, then live country music at the Broken Spoke.",
+  around: "Rental car by day, then rideshare", fixed: "Leave Waco at 3:30 PM · Michael Monroe Goodman at 9:00 PM",
   entries: [
-    { t: "9:00 AM", k: "wake", n: "Wake up", d: "Shower, coffee and a walk with Sky.", sky: ["along", "Before the drive"], walk: 0.3, est: true },
-    { t: "10:00 AM", k: "drive", n: "Depart the Carpenter", d: "Allow two hours for the drive to Waco.", sky: ["along", "With you all day"] },
-    { choice: "takeaway" },
-    { t: "12:30 PM", k: "drive", n: "Arrive at the Silos", d: "Free lot at 9th and Webster.", map: "S 9th St and Webster Ave, Waco, TX", sky: ["leash", "Off the artificial lawn"], more: [["Parking", "Free lot at the corner of 9th Street and Webster Avenue. Street parking runs along 6th, 8th and Webster."], ["Dogs", "Welcome on the property, leashed and off the green artificial turf. Not permitted at ticketed events."], ["Hours", "Monday to Saturday, 9 AM–6 PM. Holiday hours may vary."]], links: [["Magnolia shops", "https://magnolia.com/pages/shops"], ["Dog policy at the Silos", "https://help.magnolia.com/hc/en-us/articles/31170271426452-Dog-Policy-at-the-Silos"]] },
-    { route: { no: 1, name: "Around the Silos", t: "12:30–4:00 PM", mi: 1.0, min: "spread over the afternoon", counted: true, est: true, basis: "Estimate. The lot to the Silos is a measured 0.3 mi each way; the rest is moving between shops.",
-        stops: [["9th & Webster lot", "S 9th St and Webster Ave, Waco, TX"], ["The Old Church", "Old Church, Magnolia Market at the Silos, Waco, TX", "0.3 mi"], ["Magnolia Market", "Magnolia Market, 601 Webster Ave, Waco, TX"], ["Magnolia Home", "Magnolia Home, Waco, TX"], ["No. 16", "Magnolia Market, 601 Webster Ave, Waco, TX"], ["Shops at the Silos", "Magnolia Market, 601 Webster Ave, Waco, TX"], ["Silos Baking Co.", "Silos Baking Co, Waco, TX"], ["Magnolia Press", "Magnolia Press, Waco, TX"]],
+    { t: "10:00 AM", k: "wake", n: "Wake up", d: "Coffee, shower and a morning walk with Sky.", sky: ["along", "Before the drive"], walk: 0.3, est: true },
+    { t: "11:00 AM", k: "drive", n: "Depart the Carpenter", d: "Allow about two hours for the drive to Waco.", sky: ["along", "With you all day"] },
+    { choice: "takeaway", part: "Afternoon" },
+    { t: "1:30 PM", k: "drive", n: "Arrive at the Silos", d: "Free lot at 9th and Webster.", map: "S 9th St and Webster Ave, Waco, TX", sky: ["leash", "Off the artificial lawn"], more: [["Parking", "Free lot at the corner of 9th Street and Webster Avenue. Street parking runs along 6th, 8th and Webster."], ["Dogs", "Welcome on the property, leashed and off the green artificial turf. Not permitted at ticketed events."], ["Hours", "Monday to Saturday, 9 AM–6 PM. Holiday hours may vary."]], links: [["Magnolia shops", "https://magnolia.com/pages/shops"], ["Dog policy at the Silos", "https://help.magnolia.com/hc/en-us/articles/31170271426452-Dog-Policy-at-the-Silos"]] },
+    { route: { no: 1, name: "Around the Silos", t: "1:30–3:30 PM", mi: 0.9, min: "spread over two hours", counted: true, est: true, basis: "Estimate. The lot to the Silos is a measured 0.3 mi each way; the rest is moving between shops.",
+        stops: [["9th & Webster lot", "S 9th St and Webster Ave, Waco, TX"], ["The Old Church", "Old Church, Magnolia Market at the Silos, Waco, TX", "0.3 mi"], ["Magnolia Market", "Magnolia Market, 601 Webster Ave, Waco, TX"], ["Magnolia Home", "Magnolia Home, Waco, TX"], ["No. 16", "Magnolia Market, 601 Webster Ave, Waco, TX"], ["Shops at the Silos", "Magnolia Market, 601 Webster Ave, Waco, TX"], ["Silos Baking Co.", "Silos Baking Co, Waco, TX"], ["Magnolia Press", "Magnolia Press, Waco, TX"], ["9th & Webster lot", "S 9th St and Webster Ave, Waco, TX", "0.3 mi"]],
         note: "Keep Sky leashed and off the artificial lawn.",
-        more: [["Food stops", "Take turns going inside the bakery and the coffee shop. Staff can help if you ask."], ["Time check", "Shops close at 6 PM, so the bakery and coffee can slide if the shops run long."]] } },
-    { t: "12:45 PM", k: "see", n: "The Old Church", d: "Photograph the restored building.", map: "Old Church, Magnolia Market at the Silos, Waco, TX" },
-    { t: "1:00 PM", k: "shop", n: "Magnolia Market", d: "Look downstairs for the Sale Shop.", at: "601 Webster Ave", map: "Magnolia Market, 601 Webster Ave, Waco, TX" },
-    { t: "1:45 PM", k: "shop", n: "Magnolia Home", d: "Furniture and interiors.", map: "Magnolia Home, Waco, TX" },
-    { t: "2:30 PM", k: "shop", n: "No. 16", d: "Browse Chip’s shop at the Silos." },
-    { t: "2:50 PM", k: "shop", n: "Shops at the Silos", d: "Explore the remaining boutiques." },
-    { t: "3:15 PM", k: "meal", n: "Silos Baking Co.", d: "Pick up something sweet.", sky: ["turns", "Not inside the bakery"], map: "Silos Baking Co, Waco, TX" },
-    { t: "3:30 PM", k: "coffee", n: "Magnolia Press", d: "Afternoon coffee.", sky: ["turns", "Not inside the coffee shop"], map: "Magnolia Press, Waco, TX" },
-    { choice: "h1928" },
-    { t: "4:00 PM", k: "see", n: "Hotel 1928", d: "Architecture and lobby if permitted.", state: "verify", stateText: "Ask first", sky: ["check", "Ask before bringing her in"], at: "701 Washington Ave", map: "Hotel 1928, 701 Washington Ave, Waco, TX", more: [["Access", "This is a look at the architecture. Ask staff before going into the lobby."], ["Phone", "254-342-3911"]], links: [["Hotel 1928", "https://hotel1928.com/"]] },
-    { t: "4:30 PM", k: "drive", n: "Depart Waco", d: "Head south on I-35." },
-    { t: "5:15 PM", k: "car", n: "Buc-ee’s, Temple", d: "Gas, snacks and a break for Sky.", sky: ["along", "Break outside"], at: "4155 N General Bruce Dr, Temple", map: "Buc-ee's, 4155 N General Bruce Dr, Temple, TX" },
-    { t: "5:45 PM", k: "drive", n: "Depart Buc-ee’s", d: "Continue toward Austin." },
-    { t: "7–7:30 PM", k: "drive", n: "Return to the Carpenter", d: "Arrival depends on traffic." },
-    { t: "7:30–8:45 PM", k: "hotel", n: "Downtime", d: "Shower, change and relax with Sky." },
-    { t: "9:00 PM", k: "drinks", n: "Bar Fino", d: "Cocktails and a light dinner.", key: true, sky: ["check", "Check pet access before going"], at: "88½ Rainey St", map: "Bar Fino, 88 1/2 Rainey St, Austin, TX", more: [["Food", "Order before the kitchen closes at 10 PM."], ["Closing", "The bar closes at 11 PM."], ["Sky", "Pet access isn’t confirmed. Check first, or drop her off back at the hotel."]], links: [["Bar Fino", "https://www.barfinoatx.com/"]] },
-    { t: "10:45 PM", k: "hotel", n: "Return to the hotel", d: "Bar closes at 11 PM." }
+        more: [["Food stops", "Take turns going inside the bakery and the coffee shop. Staff can help if you ask."], ["Time check", "Be back at the car for 3:30 PM. Skip the bakery and coffee if the lines are long."]] } },
+    { t: "1:40 PM", k: "see", n: "The Old Church", d: "Photograph the restored historic church.", map: "Old Church, Magnolia Market at the Silos, Waco, TX" },
+    { t: "1:50 PM", k: "shop", n: "Magnolia Market", d: "Browse the main market and the Sale Shop downstairs.", at: "601 Webster Ave", map: "Magnolia Market, 601 Webster Ave, Waco, TX" },
+    { t: "2:20 PM", k: "shop", n: "Magnolia Home", d: "Furniture, interiors and home accessories.", map: "Magnolia Home, Waco, TX" },
+    { t: "2:45 PM", k: "shop", n: "No. 16 & Shops at the Silos", d: "Browse Chip’s shop and the surrounding boutiques.", map: "Magnolia Market, 601 Webster Ave, Waco, TX" },
+    { t: "3:05 PM", k: "coffee", n: "Silos Baking Co. & Magnolia Press", d: "Something sweet, and coffee for the drive. Skip long lines.", sky: ["turns", "Not inside the bakery or coffee shop"], links: [["Silos Baking Co. in Apple Maps", "map:Silos Baking Co, Waco, TX"], ["Magnolia Press in Apple Maps", "map:Magnolia Press, Waco, TX"]] },
+    { t: "3:30 PM", k: "drive", n: "Depart Waco", d: "Head south on I-35.", hold: "Firm departure", why: "Leaving on time protects the evening." },
+    { t: "4:15 PM", k: "car", n: "Buc-ee’s, Temple", d: "Gas, road-trip snacks and a bathroom break for Sky.", sky: ["along", "Break outside"], at: "4155 N General Bruce Dr, Temple", map: "Buc-ee's, 4155 N General Bruce Dr, Temple, TX" },
+    { t: "4:35 PM", k: "drive", n: "Depart Buc-ee’s", d: "Continue south toward Austin." },
+    { t: "6–6:30 PM", k: "drive", n: "Return to the Carpenter", d: "Arrival depends on I-35 traffic." },
+    { t: "6:30–7:00 PM", k: "walk", n: "Evening walk with Sky", d: "A relaxed neighborhood walk after the drive.", sky: ["leash", "Around the neighborhood"], walk: 0.7, est: true },
+    { t: "7:00–7:30 PM", k: "hotel", n: "Hotel downtime", d: "Feed Sky, shower, decompress and change into western wear." },
+    { t: "7:30–8:10 PM", k: "meal", n: "Carpenters Hall", d: "Cocktails and a light dinner at the hotel.", at: "400 Josephine St", map: "Carpenters Hall, 400 Josephine St, Austin, TX" },
+    { t: "8:15 PM", k: "ride", n: "Uber to Broken Spoke", d: "Leave the rental car at the hotel." },
+    { t: "8:30 PM", k: "drinks", n: "Arrive at Broken Spoke", d: "Grab a drink, settle in and catch the end of the two-step lessons.", at: "3201 S Lamar Blvd", map: "Broken Spoke, 3201 S Lamar Blvd, Austin, TX", more: [["Lessons", "8–9 PM, Wednesday to Saturday."], ["Doors", "The dance hall opens at 7:15 PM."]], links: [["Broken Spoke calendar", "https://www.brokenspokeaustintx.net/events-calendar"]] },
+    { t: "9:00 PM", k: "music", n: "Michael Monroe Goodman", d: "Live in the Broken Spoke dance hall. Traditional honky-tonk, classic country and ’90s country influences.", hold: "Fixed event", why: "The rest of the evening is planned around this." },
+    { t: "11:00 PM", k: "ride", n: "Return to the Carpenter", d: "Take an Uber. Leave whenever you’re ready." }
   ],
-  late: { drop: ["Magnolia Take Away. It’s optional, and it closes at 3:30 PM.", "Hotel 1928.", "The remaining boutiques at the Silos."], protect: "Sky’s break in Temple, and food at Bar Fino before 10 PM." },
-  notes: [["At the Silos", "Shops close at 6 PM. Keep Sky leashed and off the artificial lawn."], ["Food stops", "Take turns going inside the bakery, coffee shop and restaurant."], ["Bar Fino", "Order food before the kitchen closes at 10 PM. Check pet access."]] },
+  late: { drop: ["The lines at Silos Baking Co. and Magnolia Press.", "Time at Buc-ee’s. Keep it to gas and Sky’s break.", "A full dinner at the hotel. Order something quick at Carpenters Hall."], protect: "The 3:30 PM departure from Waco, and Michael Monroe Goodman at 9 PM." },
+  notes: [["At the Silos", "Keep Sky leashed and off the artificial lawn."], ["Food stops", "Take turns going inside Magnolia Take Away, the bakery and the coffee shop."], ["Broken Spoke", "The music starts at 9 PM. Leave the rental car at the hotel."]] },
 
 /* ---------------------------------------------------------------- THURSDAY */
 { id: "thu", num: 4, wk: "Thu", day: "Thursday", dd: "31", date: "December 31, 2026",
@@ -184,60 +185,64 @@ AUS.days = [
 
 /* ------------------------------------------------------------------ FRIDAY */
 { id: "fri", num: 5, wk: "Fri", day: "Friday", dd: "01", date: "January 1, 2027",
-  title: "San Antonio & Gruene", place: "Austin → San Antonio → Gruene → Austin",
-  glance: "The Alamo, River Walk, live country music and a night swim.", key: "Leave Austin 10:00 AM",
-  intro: "New Year’s Day on the River Walk, live music in Gruene and a swim back in Austin.",
-  around: "Rental car all day", fixed: "Pool closes at 9 PM",
+  title: "Polar dip & Lockhart", place: "Austin → Lockhart → East Austin",
+  glance: "The SOS Polar Bear Splash, barbecue in Lockhart and a honky-tonk night in East Austin.", key: "10 AM plunge, 8 PM honky-tonk",
+  intro: "A New Year’s plunge at Barton Springs, barbecue and murals in Lockhart, then tacos and a honky-tonk in East Austin.",
+  around: "On foot, rental car to Lockhart, then rideshare", fixed: "Group jump about 10 AM · Leave Lockhart at 4 PM",
   entries: [
-    { t: "9:00 AM", k: "wake", n: "Wake up", d: "Shower and get ready." },
-    { t: "9:30 AM", k: "coffee", n: "Carpenter Coffee Bar", d: "Breakfast tacos and coffee.", map: "Carpenter Hotel, 400 Josephine St, Austin, TX" },
-    { t: "9:45 AM", k: "sky", n: "Walk Sky", d: "Short walk before the drive.", sky: ["along", "With you all day"], walk: 0.3, est: true },
-    { t: "10:00 AM", k: "drive", n: "Depart Austin", d: "Allow 1 hour 45 minutes." },
-    { t: "11:45 AM", k: "drive", n: "Arrive in San Antonio", d: "Park downtown." },
-    { choice: "alamo" },
-    { route: { no: 1, name: "The River Walk", t: "12:45–1:45 PM", mi: 1.0, min: "up to an hour", counted: true, est: true, basis: "Estimate for an unhurried loop. The direct walk to Casa Rio is a measured 0.3 mi.",
-        stops: [["The Alamo", "The Alamo, 300 Alamo Plaza, San Antonio, TX"], ["San Antonio River Walk", "River Walk, San Antonio, TX"], ["Casa Rio", "Casa Rio, 430 E Commerce St, San Antonio, TX"]],
-        note: "Sky on leash. Finish at Casa Rio at 1:45 PM.", more: [["Short version", "Walk straight to Casa Rio from the Alamo. It takes about six minutes."]] } },
-    { t: "12:45 PM", k: "walk", n: "San Antonio River Walk", d: "Walk with Sky on leash.", sky: ["leash", "Along the river"], map: "River Walk, San Antonio, TX" },
-    { t: "1:45 PM", k: "meal", n: "Casa Rio", d: "Riverside Tex-Mex lunch with Sky.", sky: ["along", "Lunch by the river"], at: "430 E Commerce St", map: "Casa Rio, 430 E Commerce St, San Antonio, TX", more: [["Address", "430 E Commerce Street, San Antonio, TX 78205"], ["Sky", "The plan has her with you riverside. Confirm patio access when you arrive."]], links: [["Casa Rio", "https://www.casario.com/"]] },
-    { choice: "market" },
-    { t: "2:45 PM", k: "shop", n: "Historic Market Square", d: "Shops, photos and Mi Tierra bakery.", sky: ["check", "Ask before going into shops or the bakery"], map: "Historic Market Square, San Antonio, TX", more: [["Mi Tierra", "218 Produce Row, San Antonio, TX 78207"], ["Phone", "(210) 225-1262"]], links: [["Mi Tierra", "https://lafamiliacortez.com/mi-tierra/"]] },
-    { t: "3:30 PM", k: "drive", n: "Depart San Antonio", d: "Head to New Braunfels." },
-    { route: { no: 2, name: "Gruene Historic District", t: "4:30–5:45 PM", mi: 0.4, min: "a few minutes at a time", counted: true, est: true, basis: "Estimate. The district is only a few blocks across.",
-        stops: [["Gruene Historic District", "Gruene Historic District, New Braunfels, TX"], ["Gruene Hall", "Gruene Hall, 1281 Gruene Rd, New Braunfels, TX"], ["Back to the car", "Gruene Historic District, New Braunfels, TX"]],
-        note: "Photographs first, while the light is low. Then the music.", more: [["With Sky", "Go in through the outdoor beer garden entrance."]] } },
-    { t: "4:30 PM", k: "see", n: "Gruene Historic District", d: "Golden-hour photography.", map: "Gruene Historic District, New Braunfels, TX" },
-    { t: "5:00 PM", k: "music", n: "Gruene Hall", d: "Hair of the Dog Day. Free live music.", key: true, sky: ["leash", "Beer garden entrance only. No pets inside"], at: "1281 Gruene Rd, New Braunfels", map: "Gruene Hall, 1281 Gruene Rd, New Braunfels, TX", more: [["Music", "Live from 11 AM to 11 PM on New Year’s Day. Free."], ["Sky", "Leashed, beer garden only, and never on a chair, bench or table. Dogs aren’t allowed during ticketed events."], ["Phone", "830-629-5077"]], links: [["Hair of the Dog Day", "https://gruenehall.com/event/hair-of-the-dog-day-5/"]] },
-    { t: "5:45 PM", k: "drive", n: "Depart Gruene", d: "Drive north to Austin." },
-    { t: "7:00 PM", k: "drive", n: "Return to the Carpenter", d: "Allow extra time for traffic." },
-    { t: "7:15 PM", k: "sky", n: "Feed and walk Sky", d: "Get ready for the pool.", sky: ["along", "Evening walk"], walk: 0.3, est: true },
-    { choice: "swim" },
-    { t: "8:45 PM", k: "hotel", n: "Shower and change", d: "Stay at the hotel tonight." },
-    { t: "9:15 PM", k: "drinks", n: "Carpenters Hall", d: "Cocktails and light bites downstairs.", state: "verify", stateText: "Check holiday hours", map: "Carpenters Hall, 400 Josephine St, Austin, TX", more: [["Hours", "Friday bar service normally runs until midnight. Check holiday hours."]], links: [["Carpenters Hall late hours", "https://www.bunkhousehotels.com/carpenter-hotel/events/late-night-at-carpenters-hall"]] },
-    { t: "10:30 PM", k: "hotel", n: "Pack for tomorrow", d: "Have bags ready for checkout." },
-    { t: "11:30 PM", k: "hotel", n: "Bed", d: "Last night in Austin." }
+    { route: { no: 1, name: "Barton Springs and back", t: "9:15–9:35 AM", mi: 1.8, min: "about 18 min each way", counted: true, basis: "Measured on the map, 0.9 mi each way.",
+        stops: [["The Carpenter", "Carpenter Hotel, 400 Josephine St, Austin, TX"], ["Barton Springs Pool, north entrance", "2201 William Barton Dr, Austin, TX", "0.9 mi"], ["The Carpenter", "Carpenter Hotel, 400 Josephine St, Austin, TX", "0.9 mi"]],
+        note: "Bring towels and a change of clothes. Walk back the same way after the plunge.", more: [["Protects", "The 10 AM group jump and the 11:30 AM drive to Lockhart."]] } },
+    { t: "9:15 AM", k: "walk", n: "Walk to Barton Springs Pool", d: "Head for the north entrance.", at: "2201 William Barton Dr", map: "2201 William Barton Dr, Austin, TX" },
+    { t: "10:00 AM", k: "swim", n: "SOS Polar Bear Splash", d: "Austin’s New Year’s Day group plunge. Free.", key: true, sky: ["turns", "She can’t go inside the pool grounds"], at: "Barton Springs Pool, 2201 William Barton Dr", map: "Barton Springs Pool, 2201 William Barton Dr, Austin, TX",
+      more: [["Group jump", "Around 10 AM, with lifeguards on duty."], ["Water", "Typically 68–70°F."], ["Bring", "Towels and a change of clothes."], ["Sky", "Dogs can’t enter the fenced pool grounds. If she comes, take turns in the water."]], links: [["SOS Polar Bear Splash", "https://www.sosalliance.org/news/barton-springs-nyd-polar-bear-splash-rings-in-2027-with-soup-costumes-community"]] },
+    { t: "10:30–11:30 AM", k: "hotel", n: "Return to the Carpenter", d: "Shower, change, get Sky ready and pack water for the day." },
+    { t: "11:30 AM", k: "drive", n: "Drive to Lockhart", d: "Go direct. Allow 45 to 55 minutes.", sky: ["along", "With you for the afternoon"] },
+    { t: "12:15–1:30 PM", k: "meal", n: "Original Black’s Barbecue", d: "The original family-run smokehouse, open since 1932.", key: true, sky: ["patio", "Dog-friendly outdoor patio"], at: "215 N Main St, Lockhart", map: "Black's Barbecue, 215 N Main St, Lockhart, TX",
+      order: [["Order", "Brisket, homemade sausage and sides"]],
+      more: [["In line", "Take turns ordering while one of you sits with Sky. Allow extra time for the holiday lunch rush."], ["Friday hours", "10 AM–8:30 PM."], ["New Year’s Day", "The restaurant’s site lists regular hours."], ["Phone", "512-398-2712"]], links: [["Black’s in Lockhart", "https://www.blacksbbq.com/locations/lockhart"]] },
+    { route: { no: 2, name: "Historic Lockhart", t: "1:30–2:15 PM", mi: 0.4, min: "about 8 min moving, plus photos", counted: true, basis: "Measured on the map, stop to stop from Black’s to Chaparral Coffee. The optional stops add a block or two.",
+        stops: [["Original Black’s Barbecue", "Black's Barbecue, 215 N Main St, Lockhart, TX"], ["Caldwell County Courthouse", "Caldwell County Courthouse, 110 S Main St, Lockhart, TX"], ["Welcome to Lockhart mural", "201 S Main St, Lockhart, TX"], ["Old Pal Texas Tavern", "Old Pal Texas Tavern, 100 E Market St, Lockhart, TX"], ["BBQ Capital mural", "S Commerce St and E Market St, Lockhart, TX"], ["Chaparral Coffee", "Chaparral Coffee, 106 E Market St, Lockhart, TX"]],
+        note: "Keep Sky on leash and use the public sidewalks.", more: [["Optional", "Smitty’s Market and the Dr. Eugene Clark Library, exterior photos only."]] } },
+    { t: "1:30–2:15 PM", k: "see", n: "Lockhart photo walk", d: "The courthouse, two murals and vintage signs around the square.", sky: ["leash", "On the public sidewalks"], map: "Caldwell County Courthouse, 110 S Main St, Lockhart, TX",
+      more: [["Courthouse", "110 S Main St. Historic stone façade and ornate roofline. Exterior only. Restoration is funded, and whether scaffolding is up isn’t confirmed."], ["Vintage mural", "“Welcome to Lockhart, The Bar-B-Que Capital of Texas.” North wall of the Henderson Building, 201 S Main St at Market St."], ["Color mural", "The BBQ Capital mural, southeast corner of S Commerce St and E Market St."], ["Old Pal", "Old Pal Texas Tavern, 100 E Market St. Vintage corner signage and architectural details."], ["Optional", "Smitty’s Market, 208 S Commerce St, and the Dr. Eugene Clark Library, 217 S Main St. Exterior photos only."]],
+      links: [["Smitty’s Market", "map:Smitty's Market, 208 S Commerce St, Lockhart, TX"], ["Clark Library", "map:Dr. Eugene Clark Library, 217 S Main St, Lockhart, TX"]] },
+    { t: "2:15–2:45 PM", k: "coffee", n: "Chaparral Coffee", d: "Mexican mocha or espresso on the patio.", state: "verify", stateText: "Check holiday hours", sky: ["patio", "Dog-friendly patio"], at: "106 E Market St, Lockhart", map: "Chaparral Coffee, 106 E Market St, Lockhart, TX", more: [["Regular hours", "7 AM–7 PM."], ["New Year’s Day", "Hours aren’t confirmed. Skip this stop if it’s closed."]], links: [["Chaparral Coffee", "https://chaparrallockhart.com/"]] },
+    { t: "2:45–4:00 PM", k: "shop", n: "Vintage shops on the square", d: "Pick from six, all within a few blocks.", state: "optional", sky: ["turns", "Where she isn’t allowed in"],
+      more: [["New Year’s Day", "Hours aren’t confirmed for any of these. See who’s open."], ["The Attic", "119A N Main St. Curated antiques, design objects and vintage finds."], ["Potter’s Field Vintage", "117 E Walnut St. Vintage clothing."], ["Made for Walkin’", "209 E Market St. Vintage cowboy boots and antiques."], ["Fringe House Vintage", "111 E San Antonio St. Vintage clothing and homeware."], ["Golden Hour / Colossus Books", "115 W San Antonio St. Vintage, books and lifestyle goods."], ["Get Lucky Gallery", "113 S Main St. Handmade goods and contemporary Texas art."]],
+      links: [["The Attic", "map:The Attic, 119A N Main St, Lockhart, TX"], ["Potter’s Field", "map:Potter's Field Vintage, 117 E Walnut St, Lockhart, TX"], ["Made for Walkin’", "map:Made for Walkin', 209 E Market St, Lockhart, TX"], ["Fringe House", "map:Fringe House Vintage, 111 E San Antonio St, Lockhart, TX"], ["Golden Hour", "map:Golden Hour, 115 W San Antonio St, Lockhart, TX"], ["Get Lucky", "map:Get Lucky Gallery, 113 S Main St, Lockhart, TX"]] },
+    { t: "4:00 PM", k: "drive", n: "Drive back to Austin", d: "Aim to reach the Carpenter around 4:50 PM.", hold: "Firm departure", why: "Leaving on time protects the sunset walk and dinner." },
+    { route: { no: 3, name: "Lady Bird Lake at sunset", t: "5:00–5:40 PM", mi: 1.5, min: "about 40 min with Sky", counted: true, est: true, basis: "Estimate for an out-and-back. Butler Shores is a measured 0.3 mi from the hotel.",
+        stops: [["The Carpenter", "Carpenter Hotel, 400 Josephine St, Austin, TX"], ["Butler Shores", "Butler Shores, Austin, TX", "0.3 mi"], ["South shore of Lady Bird Lake", "Ann and Roy Butler Hike-and-Bike Trail, Austin, TX"], ["The Carpenter", "Carpenter Hotel, 400 Josephine St, Austin, TX"]],
+        note: "Sunset and the skyline. No need for the full loop.", more: [["Turn back", "Around 5:20 PM, to be at the hotel by 5:40."]] } },
+    { t: "5:00–5:40 PM", k: "walk", n: "Waterfront walk with Sky", d: "Toward Butler Shores, then along the south shore.", sky: ["leash", "Evening walk"], map: "Butler Shores, Austin, TX" },
+    { t: "5:40–6:15 PM", k: "hotel", n: "Hotel reset", d: "Feed Sky, settle her in at the hotel and change for dinner." },
+    { t: "6:15 PM", k: "ride", n: "Leave for De Nada", d: "Take a rideshare to East Austin." },
+    { t: "6:30 PM", k: "meal", n: "De Nada Cantina", d: "Blue-corn tacos and margaritas at the East Austin original.", key: true, state: "verify", stateText: "Not booked yet", at: "4715 E Cesar Chavez St", map: "De Nada Cantina, 4715 E Cesar Chavez St, Austin, TX",
+      more: [["To book", "A table for two at 6:30 PM. No reservation has been made."], ["Availability", "On Dec 30, OpenTable showed indoor tables every 15 minutes from 6 to 8 PM."], ["Patio", "Dog-friendly. Whether patio tables can be reserved isn’t confirmed."], ["Setting", "Handmade blue-corn tacos and a greenhouse-style atmosphere."]], links: [["Book on OpenTable", "https://www.opentable.com/r/de-nada-cantina-austin"]] },
+    { t: "7:45 PM", k: "ride", n: "Leave for The White Horse", d: "Rideshare, about 7 to 10 minutes." },
+    { t: "8:00–10:45 PM", k: "music", n: "The White Horse", d: "Honky-tonk and two-stepping. Stay for the first two acts.", key: true, at: "500 Comal St", map: "The White Horse, 500 Comal St, Austin, TX", more: [["8–9:45 PM", "Katrina Cain"], ["10–11:45 PM", "Taylor Graves"], ["Late night", "Kayla Jane"], ["Cover", "Listed at $10."], ["Tomorrow", "Saturday is a flight day. Leave when you’re ready."]], links: [["The White Horse", "https://www.thewhitehorseaustin.com/"]] },
+    { t: "10:45 PM", k: "ride", n: "Return to the hotel", d: "Take a rideshare. Last night in Austin." }
   ],
-  late: { drop: ["Historic Market Square.", "The long version of the River Walk.", "The Alamo interior, unless you hold timed tickets."], protect: "Gruene before dark, Sky’s dinner, and the pool before it closes at 9 PM." },
-  notes: [["The Alamo", "Take turns inside the church. Sky can stay on leash in Plaza de Valero."], ["Gruene Hall", "Use the outdoor beer garden entrance with Sky. No pets inside."], ["Carpenters Hall", "Friday bar service normally runs until midnight. Check holiday hours."]] },
+  late: { drop: ["The shops on the square.", "Chaparral Coffee.", "The optional photo stops.", "Part of the waterfront walk. Turn back at Butler Shores."], protect: "The 4:00 PM departure from Lockhart, Sky’s dinner and 6:30 PM at De Nada." },
+  notes: [["Dinner", "De Nada isn’t booked yet. Aim for a table for two at 6:30 PM."], ["Holiday hours", "Black’s lists regular New Year’s hours. Chaparral Coffee and the shops aren’t confirmed."], ["Barton Springs", "Dogs can’t enter the pool grounds. Take turns if Sky comes."]] },
 
 /* ---------------------------------------------------------------- SATURDAY */
 { id: "sat", num: 6, wk: "Sat", day: "Saturday", dd: "02", date: "January 2, 2027",
-  title: "Barbecue & home", place: "Austin → Seattle",
-  glance: "One last waterfront walk with Sky and Terry Black’s Barbecue.", key: "Leave for AUS by 11:45 AM",
-  intro: "AS 352, Austin to Seattle. Leave Terry Black’s by 11:45 AM.",
+  title: "Brunch & home", place: "Austin → Seattle",
+  glance: "One last waterfront walk with Sky and brunch with Manolo at Toasty Badger.", key: "Leave for AUS by 11:45 AM",
+  intro: "AS 352, Austin to Seattle. Brunch with Manolo first. Leave Toasty Badger by 11:45 AM.",
   around: "Rental car to AUS, then the flight", fixed: "Leave for AUS at 11:45 AM · AS 352 at 3:33 PM",
   entries: [
     { t: "9:00 AM", k: "wake", n: "Wake up", d: "Shower and get dressed." },
     { route: { no: 1, name: "Butler Shores", t: "9:30–10:00 AM", mi: 0.5, min: "about 12 min moving", counted: true, basis: "Measured on the map, there and back.",
         stops: [["The Carpenter", "Carpenter Hotel, 400 Josephine St, Austin, TX"], ["Butler Shores", "Butler Shores, Austin, TX", "0.3 mi"], ["The Carpenter", "Carpenter Hotel, 400 Josephine St, Austin, TX", "0.3 mi"]],
-        note: "Short enough to linger by the water. Back at 10:00 AM.", more: [["Protects", "Checkout at 10:15 AM and a place near the front of the line at Terry Black’s."]] } },
+        note: "Short enough to linger by the water. Back at 10:00 AM.", more: [["Protects", "Checkout at 10:15 AM and brunch with Manolo at 10:30 AM."]] } },
     { t: "9:30 AM", k: "walk", n: "Butler Shores", d: "One last waterfront walk with Sky.", sky: ["leash", "Last Austin walk"], map: "Butler Shores, Austin, TX" },
     { t: "10:00 AM", k: "hotel", n: "Return to the Carpenter", d: "Final room sweep and collect bags." },
     { t: "10:15 AM", k: "hotel", n: "Check out", d: "Load the rental car. Checkout is noon at the latest." },
-    { t: "10:25 AM", k: "drive", n: "Arrive at Terry Black’s", d: "1003 Barton Springs Rd", at: "1003 Barton Springs Rd", map: "Terry Black's Barbecue, 1003 Barton Springs Rd, Austin, TX", more: [["Parking", "Free on-site guest parking while you dine."]] },
-    { t: "10:30 AM", k: "meal", n: "Terry Black’s Barbecue", d: "Patio opens for lunch. Sky on leash.", sky: ["patio", "Leashed on the patio"],
-      order: [["To share", "½ lb moist brisket, one beef rib and a jalapeño cheese sausage"], ["On the side", "Creamed corn, mac and cheese, pickles, onions and white bread"]],
-      more: [["How it works", "Market-style line, first come, first served. Sides come first, then meat."], ["Hours", "Opens at 10:30 AM on Saturday."]], links: [["Terry Black’s Austin", "https://terryblacksbbq.com/austin"]] },
+    { t: "10:25 AM", k: "drive", n: "Arrive at Toasty Badger", d: "2206 S Congress Ave", at: "2206 S Congress Ave", map: "Toasty Badger, 2206 S Congress Ave, Austin, TX", more: [["Drive", "About 2 miles from the Carpenter."]] },
+    { t: "10:30 AM", k: "meal", n: "Brunch with Manolo", d: "Toasty Badger, a diner on South Congress.", sky: ["check", "Call ahead to ask about Sky"], more: [["Hours", "Listed as opening at 7 AM daily."], ["Weekends", "It gets busy. Ask about a table when you call."], ["Phone", "737-419-5924"]], links: [["Toasty Badger", "https://www.loboshospitality.com/Toasty-Badger.asp"]] },
     { t: "11:30 AM", k: "meal", n: "Finish eating", d: "Get ready for the airport." },
     { t: "11:45 AM", k: "drive", n: "Depart for AUS", d: "Leave by this time, even if service is slow.", hold: "Hard departure", why: "Everything after this is counted back from the 3:33 PM flight." },
     { t: "12:10 PM", k: "car", n: "Refuel the rental", d: "Allow 15 minutes." },
@@ -251,7 +256,7 @@ AUS.days = [
     { t: "3:33 PM", k: "flight", n: "AS 352 departs Austin", d: "Austin–Bergstrom to Seattle–Tacoma.", flight: 1 },
     { t: "6:19 PM", tz: "PT", k: "airport", n: "Arrive in Seattle", d: "Local Pacific time." }
   ],
-  late: { drop: ["The Butler Shores walk. Take Sky around the block.", "Sitting down at Terry Black’s. Order to go."], protect: "The 11:45 AM departure, 15 minutes to refuel, and the airport buffers." },
+  late: { drop: ["The Butler Shores walk. Take Sky around the block.", "Sitting down at Toasty Badger. Order to go."], protect: "The 11:45 AM departure, 15 minutes to refuel, and the airport buffers." },
   notes: [["Airport buffer", "The plan leaves 2 hours 38 minutes from the counter to departure."]] }
 ];
 
@@ -275,14 +280,9 @@ AUS.choices = {
   takeaway: { day: "wed", label: "Optional stop", title: "Lunch before the Silos", intro: "Magnolia Take Away closes at 3:30 PM.",
     options: [
       { id: "stop", tag: "As planned", name: "Stop for lunch", sub: "Magnolia Take Away", facts: [],
-        entries: [{ t: "Noon", k: "meal", n: "Magnolia Take Away", d: "Optional lunch. Closes at 3:30 PM.", state: "optional", sky: ["turns", "Not inside the restaurant"], at: "2132 S Valley Mills Dr", map: "Magnolia Table, 2132 S Valley Mills Dr, Waco, TX", more: [["Where", "At Magnolia Table, a drive from the Silos."], ["Sky", "Take turns going inside."]] }] },
+        entries: [{ t: "1:00 PM", k: "meal", n: "Magnolia Take Away", d: "Quick takeaway lunch. Closes at 3:30 PM.", state: "optional", sky: ["turns", "Not inside the restaurant"], at: "2132 S Valley Mills Dr", map: "Magnolia Table, 2132 S Valley Mills Dr, Waco, TX", more: [["Where", "At Magnolia Table, a drive from the Silos."], ["Sky", "Take turns going inside."]] }] },
       { id: "skip", tag: "Skip", name: "Drive straight in", sub: "More time at the Silos", facts: [],
-        entries: [{ t: "Noon", k: "drive", n: "Straight to the Silos", d: "Lunch skipped. The spare half hour goes to the shops." }] }
-    ] },
-  h1928: { day: "wed", label: "The plan leaves this open", title: "The Silos to Hotel 1928", intro: "The two are 0.6 miles apart.",
-    options: [
-      { id: "drive", tag: "Keeps time", name: "Take the car", sub: "Leave Waco from there", facts: [["Getting there", "Drive over from the Silos lot, then head straight for I-35"]], entries: [] },
-      { id: "walk", tag: "+1.2 mi", name: "Walk both ways", sub: "12 minutes each way", addWalk: 1.2, facts: [["Getting there", "0.6 mi each way, measured"], ["Leave by", "3:45 PM, with coffee to go. Allow time to walk back before 4:30."]], entries: [] }
+        entries: [{ t: "1:00 PM", k: "drive", n: "Straight to the Silos", d: "Lunch skipped. The spare half hour goes to the shops." }] }
     ] },
   pool: { day: "thu", label: "Weather permitting", title: "Afternoon at the pool", intro: "Decide after brunch, when you can see the sky.",
     options: [
@@ -290,24 +290,5 @@ AUS.choices = {
         entries: [{ t: "1:15–3:15 PM", k: "swim", n: "Poolside cocktails and swim", d: "Weather permitting.", state: "optional", stateText: "Weather permitting", more: [["Pool", "Open 7 AM–9 PM for guests."], ["Drinks", "Outside food and drinks aren’t allowed. Carpenters Hall brings orders to your chair."]], links: [["Hotel FAQ", "https://www.bunkhousehotels.com/carpenter-hotel/faq"]] }] },
       { id: "rest", tag: "If it’s cold or wet", name: "Stay in", sub: "Rest before tonight", facts: [],
         entries: [{ t: "1:15–3:15 PM", k: "hotel", n: "Downtime at the hotel", d: "Pool skipped. Rest up for a late night." }] }
-    ] },
-  alamo: { day: "fri", label: "Optional visit", title: "Inside the Alamo church", intro: "Going in is free but needs a timed ticket reserved ahead.",
-    options: [
-      { id: "out", tag: "No ticket", name: "Outside only", sub: "Architecture and photos", facts: [],
-        entries: [{ t: "Noon", k: "see", n: "The Alamo", d: "Architecture and photographs.", sky: ["leash", "In Plaza de Valero"], at: "300 Alamo Plaza", map: "The Alamo, 300 Alamo Plaza, San Antonio, TX", more: [["Hours", "Open daily 9 AM–5:30 PM."], ["Sky", "She can stay on leash in Plaza de Valero."]] }] },
-      { id: "in", tag: "Ticket needed", name: "Go inside", sub: "Take turns with Sky", facts: [["Before you go", "Reserve free timed-entry tickets. Choosing this doesn’t book them."]],
-        entries: [{ t: "Noon", k: "see", n: "The Alamo & church", d: "Architecture, photographs and a turn each inside.", state: "rsvp", stateText: "Reserve timed entry", sky: ["turns", "One waits with her in Plaza de Valero"], at: "300 Alamo Plaza", map: "The Alamo, 300 Alamo Plaza, San Antonio, TX", more: [["Church entry", "Free timed tickets, 9 AM–5 PM daily."], ["Turns", "One of you goes in while the other stays with Sky, on leash, in Plaza de Valero."]], links: [["Alamo tickets", "https://www.thealamo.org/visit/calendar/alamo-free-timed-entry"]] }] }
-    ] },
-  market: { day: "fri", label: "The plan leaves this open", title: "Casa Rio to Market Square", intro: "You leave San Antonio at 3:30 PM either way.",
-    options: [
-      { id: "drive", tag: "Keeps time", name: "Take the car", sub: "Leave from there", facts: [["Getting there", "Drive over and park near Market Square"]], entries: [] },
-      { id: "walk", tag: "+1.8 mi", name: "Walk it", sub: "18 minutes there", addWalk: 1.8, facts: [["Getting there", "0.8 mi there and about 1.0 mi back to the Alamo area, measured"], ["Trade-off", "The walking takes most of the 45 minutes. Expect a very short visit."]], entries: [] }
-    ] },
-  swim: { day: "fri", label: "Choose by energy", title: "Friday evening", intro: "The pool closes at 9 PM.",
-    options: [
-      { id: "swim", tag: "As planned", name: "Night swim", sub: "Before the pool closes", facts: [],
-        entries: [{ t: "7:45 PM", k: "swim", n: "Night swim", d: "Pool closes at 9 PM.", more: [["Pool", "Open 7 AM–9 PM for guests."]], links: [["Hotel pool", "https://www.bunkhousehotels.com/carpenter-hotel/faq"]] }] },
-      { id: "rest", tag: "Skip the swim", name: "More downtime", sub: "An hour with Sky", facts: [],
-        entries: [{ t: "7:45 PM", k: "hotel", n: "Extra downtime", d: "Swim skipped. An easy hour before drinks downstairs." }] }
     ] }
 };
