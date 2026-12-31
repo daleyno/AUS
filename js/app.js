@@ -51,7 +51,7 @@
   const stateTag = (s, text) => s ? `<span class="ax-tag ax-tag--${s}">${s === "confirmed" ? O.star() : ""}${esc(text || STATE[s])}</span>` : "";
   const SKY = { along: "Sky comes along", leash: "Sky on leash", patio: "Sky on the patio", turns: "Take turns inside", check: "Pet access not confirmed" };
   const skyLine = s => s ? `<p class="ax-sky ax-sky--${s[0]}">${O.glyph("sky")}<span><b>${SKY[s[0]]}</b>${s[1] ? `<i>${esc(s[1])}</i>` : ""}</span></p>` : "";
-  const KIND = { wake: "Morning", walk: "Walk", drive: "Drive", ride: "Rideshare", meal: "Eat", coffee: "Coffee", see: "See", shop: "Shop", hotel: "Hotel", sky: "Sky", drinks: "Drinks", music: "Music", swim: "Pool", airport: "Airport", car: "Car", flight: "Flight" };
+  const KIND = { wake: "Morning", walk: "Walk", drive: "Drive", ride: "Rideshare", meal: "Eat", coffee: "Coffee", see: "See", shop: "Shop", hotel: "Hotel", sky: "Sky", drinks: "Drinks", music: "Music", swim: "Pool", spa: "Spa", airport: "Airport", car: "Car", flight: "Flight" };
   const time = e => `<time class="ax-time">${esc(e.t).replace("–", "–<wbr>").replace(/ (AM|PM)/g, "&nbsp;<small>$1</small>")}${e.tz ? `<em>${esc(e.tz)}</em>` : ""}</time>`;
 
   function ticket(f) {
