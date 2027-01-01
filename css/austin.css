@@ -225,7 +225,7 @@ body::before { content: ""; position: fixed; z-index: -1; inset: -240px 0; backg
 .is-burst { margin: 20px 0; }
 .is-burst .ax-stop__sign { position: relative; isolation: isolate; overflow: clip; min-height: 340px; padding: 100px 20px 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--navy); color: var(--cream); }
 .is-burst .ax-burst { position: absolute; z-index: -1; left: 50%; top: 50%; width: 430px; height: 430px; margin: -215px 0 0 -215px; color: var(--red); }
-#aus-agenda .is-burst :is(.ax-time, .ax-kind) { color: var(--cream); } .is-burst .ax-kind { display: none; }
+#aus-agenda .is-burst :is(.ax-time, .ax-kind) { color: var(--cream); } .is-burst .ax-kind { display: none; } #aus-agenda .is-burst .ax-time { font-size: 2.9rem; color: var(--mustard); }
 .is-burst h4 { max-width: 6.2em; margin: 8px 0; font: 400 2.5rem/.98 var(--brush); text-transform: uppercase; color: var(--cream); transform: rotate(-4deg); }
 
 .ax-sky { display: flex; gap: 9px; margin-top: 9px; font-size: var(--t-small); line-height: 1.35; color: var(--olive); }
